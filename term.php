@@ -21,10 +21,10 @@
         
     <!-- menu -->
     <nav class="menu">
-        <a href="#">Home</a>
-        <a href="#">Courses ▼</a>
-        <a href="#">Resources</a>
-        <a href="#">About</a>
+        <a href="login.php">Home</a>
+        <a href="login.php">Courses</a>
+        <a href="login.php">Modules</a>
+        <a href="login.php">About</a>
     </nav>
     <!-- for new icon -->
         <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>

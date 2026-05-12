@@ -102,6 +102,6 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             
                              <!-- adding the image of icas3/26/2026 -->
     <div class="image-box2" src="image only/623413962_122274726614219360_4105992920009194675_n.jpg"></div>
-    <a class="terms2" href="term.php">Terms and Conditions</a>
+    <a class="terms2" href="term.php">Terms and Conditions</a><a class = "privacy2" href="privacy.php">Privacy Policy</a>
 </body>
 </html>

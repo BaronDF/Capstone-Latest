@@ -39,8 +39,13 @@ if (!$result) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin Dashboard</title>
-    <link rel="stylesheet" type="text/css" href="../style.css">
-</head>
+    <link rel="stylesheet" type="text/css" href = "adminhome.css">
+    <link rel="icon" href="image only/623413962_122274726614219360_4105992920009194675_n.jpg" type="image/x-icon">
+   
+</head><style>
+
+ 
+    </style>
 
 <body>
 
@@ -55,18 +60,18 @@ if (!$result) {
   <body>
     <div class="area2"></div>
     <nav class="main-menu">
-            <ul>
-                <li>
-                    <a href="add_modules.php">
-                        <i class="fa fa-home fa-2x"></i>
-                        <span class="nav-text">
-                           Add Modules
-                        </span>
-                    </a>
+<ul>
+    <li>
+        <a href="add_modules.php">
+            <i class="fa fa-home fa-2x"></i>
+            <span class="nav-text">
+                 Add Modules
+            </span>
+        </a>
                   
-                </li>
-                <li class="has-subnav">
-                    <a href="manage_users.php">
+    </li>
+     <li class="has-subnav">
+        <a href="manage_users.php">
                         <i class="fa fa-globe fa-2x"></i>
                         <span class="nav-text">
                             Manage Users
@@ -108,6 +113,19 @@ if (!$result) {
         <?php else: ?>
             <p>No file uploaded</p>
         <?php endif; ?>
+
+        <!--Delete Button 05/11/26-->
+        <form action="delete_modules.php" method="POST" style="margin-top:20px;">
+            <input type="hidden" name="id" value="<?php echo $row['id']; ?>">
+            
+            <button 
+                type="submit" 
+                onclick="return confirm('Are you sure you want to delete this module?');"
+                style="background:red; color:white; border:none; padding:10px 15px; cursor:pointer;"
+            >
+                Delete
+            </button>
+        </form>
 
     </div>
 <?php endwhile; ?>

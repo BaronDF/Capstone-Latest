@@ -11,7 +11,8 @@
 
 
 <form class="nino" method="POST" action="send_reset.php">
-    <input class="form-control" type="email" name="email" placeholder="Enter your email" required>
+    <a href="login.php">Back to Login</a>
+    <input class="" type="email" name="email" placeholder="Enter your email" required>
     <button type="submit">Send Reset Link</button>
 </form>
 

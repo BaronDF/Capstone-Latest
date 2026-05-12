@@ -3,66 +3,75 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 session_start();
+
 include "../db.php";
+include "cloudinary_config.php";
 
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
     $title = $_POST['title'] ?? '';
     $author = $_POST['author'] ?? '';
 
-    //File Validation (Updated Code 04-20-26)
-
+    // File Validation
     if (!isset($_FILES['file']) || $_FILES['file']['error'] !== 0) {
-        die("File upload error occurred. Code: " . $_FILES['file']['error']);
+        die("File upload error occurred.");
     }
 
     $fileName = basename($_FILES['file']['name']);
     $tmpName = $_FILES['file']['tmp_name'];
     $fileSize = $_FILES['file']['size'];
 
-    // Getting File Extension (Updated Code 04-20-26)
+    // File Extension
     $fileExt = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
 
-    // List of Allowed File Types (Updated Code 04-20-26)
+    // Allowed Types
     $allowedTypes = ['pdf', 'docx', 'pptx'];
 
     if (!in_array($fileExt, $allowedTypes)) {
-        die("Invalid file type. Allowed: PDF, DOCX, PPTX, JPG, PNG.");
+        die("Invalid file type.");
     }
 
-    // File size limit (5MB) (Updated Code 04-20-26)
+    // Max File Size = 5MB
     $maxSize = 5 * 1024 * 1024;
 
     if ($fileSize > $maxSize) {
-        die("File is too large. Maximum size is 5MB.");
+        die("File is too large.");
     }
 
-    //File Upload (Updated Code 04-20-26)
+    // Upload to Cloudinary
+    try {
 
-    $fileName = time() . "_" . $fileName;
+        $uploadResult = $cloudinary->uploadApi()->upload(
+            $tmpName,
+            [
+                'resource_type' => 'raw',
+                'folder' => 'modules'
+            ]
+        );
 
-    $uploadDir = __DIR__ . "/../uploads/";
-    $dbPath = "uploads/" . $fileName;
-    $serverPath = $uploadDir . $fileName;
+        // Cloudinary File URL
+        $fileUrl = $uploadResult['secure_url'];
 
-    if (!is_dir($uploadDir)) {
-        mkdir($uploadDir, 0777, true);
-    }
+        // Save to Database
+        $stmt = $conn->prepare("
+            INSERT INTO modules (title, author, file_path)
+            VALUES (?, ?, ?)
+        ");
 
-    if (move_uploaded_file($tmpName, $serverPath)) {
-
-        // (Updated Code 04-20-26)
-        $stmt = $conn->prepare("INSERT INTO modules (title, author, file_path) VALUES (?, ?, ?)");
-        $stmt->bind_param("sss", $title, $author, $dbPath);
+        $stmt->bind_param("sss", $title, $author, $fileUrl);
 
         if ($stmt->execute()) {
-            echo "Upload successful";
+
+            echo "Upload successful!";
+
         } else {
-            echo "DB Error: " . $conn->error;
+
+            echo "Database Error: " . $conn->error;
         }
 
-    } else {
-        echo "Failed to move uploaded file.";
+    } catch (Exception $e) {
+
+        echo "Cloudinary Upload Error: " . $e->getMessage();
     }
 }
 ?>

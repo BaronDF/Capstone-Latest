@@ -106,9 +106,9 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     <meta charset="utf-8";>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title></title>
-    <link rel ="stylesheet" type = "text/css" href="style.css">
+     <link rel="stylesheet" type="text/css" href="style.css">
      <!-- new icon web site -->
-    <link rel= "icon" href="image only/623413962_122274726614219360_4105992920009194675_n.jpg"type="image/x-icon">
+     <link rel="icon" href="image only/623413962_122274726614219360_4105992920009194675_n.jpg" type="image/x-icon">
 </head>
 <body > <!-- adding the class for mabasa ng css para hindi sya magalaw yung iba -->
    
@@ -121,7 +121,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     <form class="login" action="login.php" method= "post">
   <!--Updated Code (Error message) 04-01-26-->
      <?php if (isset($_SESSION['login_error'])):?>
-            <p class = "loginerro" style ="color:red;"><?= $_SESSION['login_error'];
+            <p class = "loginerro2" style ="color:red;"><?= $_SESSION['login_error'];
             unset($_SESSION['login_error']); ?></p> 
         <?php endif; ?>             
       
@@ -156,6 +156,10 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         <p class="image-box" src="image only/623413962_122274726614219360_4105992920009194675_n.jpg"></p>
          <!-- for now a add a new following for more informition date 3/25/2026 -->
     <h2 class = "Followformore">Follow for more informition</h2>
-    <a class = "terms"href="term.php">Terms and Conditions</a>
+    <!-- the text box my nigga  3/26/2026 -->
+    <a class = "terms" href="term.php">Terms and Conditions</a><a class = "privacy" href="privacy.php">Privacy Policy</a>
+     
+       
+      
 </body>
 </html>

@@ -69,6 +69,7 @@ if (!empty($search)) {
 <head>
     <title>Manage Users</title>
     <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="image only/623413962_122274726614219360_4105992920009194675_n.jpg" type="image/x-icon">
 </head>
 <body>
 
