@@ -45,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             session_regenerate_id(true);
 
             $_SESSION['user_id'] = $row['id'];
+            $_SESSION['name'] = $row['name'];
             $_SESSION['role'] = $row['role'];
 
             // Reset failed attempts (Updated Code 04-20-26)
@@ -106,17 +107,12 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     <meta charset="utf-8";>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title></title>
-     <link rel="stylesheet" type="text/css" href="style.css">
+     <link rel="stylesheet" type="text/css" href="login.css">
      <!-- new icon web site -->
      <link rel="icon" href="image only/623413962_122274726614219360_4105992920009194675_n.jpg" type="image/x-icon">
 </head>
-<body > <!-- adding the class for mabasa ng css para hindi sya magalaw yung iba -->
-   
-<!--adding icon link for any informition 3/30/2026 -->
-   
-
+<body >
             <!-- for now add new text login 3/25/2026 -->
-            
              <h1 class = "newlogin">Login</h1>
     <form class="login" action="login.php" method= "post">
   <!--Updated Code (Error message) 04-01-26-->
@@ -129,16 +125,20 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
              <!-- for now add i add a class = "ttype" up and down para mabasa ng css  3/25/2026 -->
         <input class = "ttype" type="password" name="password" placeholder = "Enter a password"><br>
         <button class = "signin" type = "submit">Sign In</button>
+
           <!--adding icon link for any informition 3/30/2026 --> 
-    <a class ="social-icons" href="https://www.facebook.com/jonnel.dadapii" target="_blank">
-         <ion-icon name="logo-facebook" size="large"></ion-icon>   
-    </a>
-    <a class ="social-icons2" href="https://www.instagram.com/reels/DWcHw_aD9At/" target="_blank">
-        <ion-icon name="logo-instagram" size="large"></ion-icon>   
-    </a>
-    <a class ="social-icons3" href="https://www.tiktok.com/@rainnnn67cole/video/7591776052649676053?q=urban%20legend&t=1774882287449" target="_blank">
-        <ion-icon name="logo-tiktok" size="large"></ion-icon>
-    </a>
+        <!-- FIX: wrapped icons in a div so they display in a row -->
+        <div class="social-row">
+            <a class ="social-icons" href="https://www.facebook.com/jonnel.dadapii" target="_blank">
+                 <ion-icon name="logo-facebook" size="large"></ion-icon>   
+            </a>
+            <a class ="social-icons2" href="https://www.instagram.com/reels/DWcHw_aD9At/" target="_blank">
+                <ion-icon name="logo-instagram" size="large"></ion-icon>   
+            </a>
+            <a class ="social-icons3" href="https://www.tiktok.com/@rainnnn67cole/video/7591776052649676053?q=urban%20legend&t=1774882287449" target="_blank">
+                <ion-icon name="logo-tiktok" size="large"></ion-icon>
+            </a>
+        </div>
     
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
@@ -151,15 +151,15 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
      <a class="Forgot" href="forgotpassword.php">Forgot Password?</a>
     </form>
     <!-- the text box my nigga  3/26/2026 -->
-    <p class="comment"> In today’s fast-paced and technology-driven world, access to education should be simple, organized, and available to everyone. Our Library Website is designed to be a centralized digital space where students from different college levels can access lessons in one place. This platform aims to make learning more accessible, engaging, and convenient for all.
+    <p class="comment"> In today's fast-paced and technology-driven world, access to education should be simple, organized, and available to everyone. Our Library Website is designed to be a centralized digital space where students from different college levels can access lessons in one place. This platform aims to make learning more accessible, engaging, and convenient for all.
     </p> 
-        <p class="image-box" src="image only/623413962_122274726614219360_4105992920009194675_n.jpg"></p>
+       <img class="image-box2" 
+     src="image only/623413962_122274726614219360_4105992920009194675_n.jpg" 
+     alt="School Logo">
          <!-- for now a add a new following for more informition date 3/25/2026 -->
     <h2 class = "Followformore">Follow for more informition</h2>
     <!-- the text box my nigga  3/26/2026 -->
     <a class = "terms" href="term.php">Terms and Conditions</a><a class = "privacy" href="privacy.php">Privacy Policy</a>
-     
-       
       
 </body>
 </html>

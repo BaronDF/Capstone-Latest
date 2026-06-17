@@ -1,0 +1,6 @@
+{
+    "require": {
+        "cloudinary/cloudinary_php": "*",
+        "aws/aws-sdk-php": "^3.385"
+    }
+}

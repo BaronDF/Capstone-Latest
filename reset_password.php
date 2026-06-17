@@ -64,7 +64,33 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         // Optional: destroy session
         session_destroy();
 
-        echo "✅ Password successfully reset. <a href='login.php'>Login here</a>";
+        echo "<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Password Reset</title>
+    <link rel='stylesheet' type='text/css' href='style.css'>
+    <link href='https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap' rel='stylesheet'>
+    <style>
+        body { background: #eef5ee; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; font-family: 'Inter', sans-serif; }
+        .success-card { background: #fff; border-radius: 14px; padding: 48px 40px; text-align: center; box-shadow: 0 4px 24px rgba(26,77,46,0.10); border: 1px solid rgba(26,77,46,0.08); max-width: 380px; width: 90%; }
+        .success-icon { width: 64px; height: 64px; background: #eef5ee; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; }
+        .success-card h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #1a3320; margin-bottom: 10px; }
+        .success-card p { font-size: 13px; color: #5a7a64; line-height: 1.7; margin-bottom: 28px; }
+        .success-card a { display: inline-block; background: #1a4d2e; color: #fff; text-decoration: none; border-radius: 7px; padding: 12px 28px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; transition: background 0.2s; }
+        .success-card a:hover { background: #235e38; }
+    </style>
+</head>
+<body>
+    <div class='success-card'>
+        <div class='success-icon'>✅</div>
+        <h2>Password Reset!</h2>
+        <p>Your password has been successfully updated. You can now log in with your new password.</p>
+        <a href='login.php'>Go to Login</a>
+    </div>
+</body>
+</html>";
         exit();
     }
 }
@@ -73,24 +99,68 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="utf-8";>
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title></title>
-    <link rel ="stylesheet" type = "text/css" href="style.css">
     <title>Reset Password</title>
+    <link rel="stylesheet" type="text/css" href="reset_password.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
 </head>
 <body>
 
-<h2>Reset Password</h2>
+<div class="reset-card">
 
-<?php if (!empty($error)) echo "<p style='color:red;'>$error</p>"; ?>
+    <div class="card-icon">🔐</div>
+    <h2>Reset Password</h2>
+    <p class="subtitle">Enter your new password below.<br>Must be at least 6 characters.</p>
 
-<form method="POST"
->
-    <input  type="password" name="password" placeholder="New Password" required><br><br>
-    <input type="password" name="confirm_password" placeholder="Confirm Password" required><br><br>
-    <button type="submit">Update Password</button>
-</form>
+    <?php if (!empty($error)): ?>
+        <div class="error-msg">⚠ <?php echo htmlspecialchars($error); ?></div>
+    <?php endif; ?>
+
+    <form method="POST">
+
+        <div class="field-group">
+            <label for="password">New Password</label>
+            <div class="field-wrap">
+                <input type="password" id="password" name="password" placeholder="Enter new password" required>
+                <span class="toggle-pw" onclick="togglePw('password', this)">👁</span>
+            </div>
+            <p class="hint">Minimum 6 characters</p>
+        </div>
+
+        <div class="field-group">
+            <label for="confirm_password">Confirm Password</label>
+            <div class="field-wrap">
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required>
+                <span class="toggle-pw" onclick="togglePw('confirm_password', this)">👁</span>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <button type="submit" class="submit-btn">Update Password</button>
+
+    </form>
+
+    <div class="back-link">
+        <a href="login.php">← Back to Login</a>
+    </div>
+
+</div>
+
+<script>
+    function togglePw(fieldId, icon) {
+        const input = document.getElementById(fieldId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.textContent = '🙈';
+        } else {
+            input.type = 'password';
+            icon.textContent = '👁';
+        }
+    }
+</script>
 
 </body>
-</html> 
+</html>

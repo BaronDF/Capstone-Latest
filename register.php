@@ -75,33 +75,76 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     <meta charset="utf-8";>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title></title>
-    <link rel ="stylesheet" type = "text/css" href="style.css">
+    <link rel ="stylesheet" type = "text/css" href="register.css">
     <!-- new icon web site -->
-    <link rel= "icon" href="image only/623413962_122274726614219360_4105992920009194675_n.jpg"type="image/x-icon">
+    <link rel= "icon" href="image only/623413962_122274726614219360_4105992920009194675_n.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 </head>
- <!-- nag lagay lang ako ng register text  3/26/2026 -->
-    <h4 class ="newregister">Register</h4>
-     <!-- nag add ako ng class ="bading" nigga  3/26/2026 -->
-    <form class="baronbading" action="register.php" method= "post">
-         <!--Updated Code (Error message) 04-01-26 -->
-        <?php if(!empty($register_error)) : ?>
-            <p style ="color:red;"><?php echo $register_error;?></p>
-        <?php endif; ?>
-        <input class="bading" type="text" name="name" placeholder = "Enter a username"> <br>
-        <input class="bading" type="email" name="email" placeholder = "Enter your email"><br>
-        <input class="bading" type="password" name="password" placeholder = "Enter a password"><br>
-        <input class="bading" type="text" name="role" value="user" hidden><br>
-        <button class="signup"type = "submit">Sign Up</button>
-        <p class="nigga2">You have already account? <a href="login.php" >
-            Sign in
-        </a></p>
-    </form> <!-- the text box my nigga  3/26/2026 -->
-     <p class="comment8"> In today’s fast-paced and technology-driven world, access to education should be simple, organized, and available to everyone. Our Library Website is designed to be a centralized digital space where students from different college levels can access lessons in one place. This platform aims to make learning more accessible, engaging, and convenient for all.
-    </p> 
+<body class="register-body">
 
-            
-                             <!-- adding the image of icas3/26/2026 -->
-    <div class="image-box2" src="image only/623413962_122274726614219360_4105992920009194675_n.jpg"></div>
-    <a class="terms2" href="term.php">Terms and Conditions</a><a class = "privacy2" href="privacy.php">Privacy Policy</a>
+    <!-- decorative circles -->
+    <div class="reg-circle1"></div>
+    <div class="reg-circle2"></div>
+    <div class="reg-circle3"></div>
+
+    <!-- nag lagay lang ako ng register text  3/26/2026 -->
+    <h4 class="newregister">Create Account</h4>
+    <p class="reg-subtitle">Join our library portal today</p>
+
+    <!-- nag add ako ng class ="bading" nigga  3/26/2026 -->
+    <form class="baronbading" action="register.php" method="post">
+
+        <!--Updated Code (Error message) 04-01-26 -->
+        <?php if(!empty($register_error)) : ?>
+            <p class="reg-error"><?php echo $register_error; ?></p>
+        <?php endif; ?>
+
+        <div class="reg-field">
+            <i class="ti ti-user"></i>
+            <input class="bading" type="text" name="name" placeholder="Enter a username">
+        </div>
+        <br style="display:none">
+
+        <div class="reg-field">
+            <i class="ti ti-mail"></i>
+            <input class="bading" type="email" name="email" placeholder="Enter your email">
+        </div>
+        <br style="display:none">
+
+        <div class="reg-field">
+            <i class="ti ti-lock"></i>
+            <input class="bading" type="password" name="password" placeholder="Enter a password">
+        </div>
+        <br style="display:none">
+          
+    <!-- New Update Code (Add The Confirm Password) --> 
+    <div class="reg-field">
+    <i class="ti ti-lock-check"></i>
+    <input class="bading" type="password" name="confirm_password" placeholder="Confirm your password">
+    </div>
+
+        <input class="bading" type="text" name="role" value="user" hidden>
+        <br style="display:none">
+
+        <button class="signup" type="submit">Sign Up</button>
+
+        <p class="nigga2">Already have an account? <a href="login.php">Sign in</a></p>
+
+    </form>
+
+    <!-- the text box my nigga  3/26/2026 -->
+    <p class="comment8">In today's fast-paced and technology-driven world, access to education should be simple, organized, and available to everyone. Our Library Website is designed to be a centralized digital space where students from different college levels can access lessons in one place. This platform aims to make learning more accessible, engaging, and convenient for all.</p>
+
+    <!-- adding the image of icas 3/26/2026 -->
+    <img class="image-box2" 
+     src="image only/623413962_122274726614219360_4105992920009194675_n.jpg" 
+     alt="School Logo">
+     
+    <div class="reg-footer">
+        <a class="terms2" href="term.php">Terms and Conditions</a>
+        <a class="privacy2" href="privacy.php">Privacy Policy</a>
+    </div>
+
 </body>
 </html>

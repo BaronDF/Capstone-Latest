@@ -37,7 +37,7 @@ if ($result->num_rows === 0) {
 
 $user = $result->fetch_assoc();
 
-// ✅ Cooldown check (5 minutes)
+// Cooldown check (5 minutes)
 if (!empty($user['reset_expires']) && strtotime($user['reset_expires']) > time()) {
     $remaining = strtotime($user['reset_expires']) - time();
     $minutes = ceil($remaining / 60);
@@ -47,17 +47,17 @@ if (!empty($user['reset_expires']) && strtotime($user['reset_expires']) > time()
     exit();
 }
 
-// ✅ Generate Reset Token
+// Generate Reset Token
 $token = bin2hex(random_bytes(32));
 $hashedToken = hash("sha256", $token);
 $expires = date("Y-m-d H:i:s", strtotime("+5 minutes"));
 
-// ✅ Store Token
+// Store Token
 $stmt = $conn->prepare("UPDATE users SET reset_token=?, reset_expires=? WHERE email=?");
 $stmt->bind_param("sss", $hashedToken, $expires, $email);
 $stmt->execute();
 
-// ✅ IMPORTANT: Use your actual domain in production
+// IMPORTANT: Use your actual domain in production
 $resetLink = "http://localhost/Capstone/reset_password.php?token=" . $token;
 
 $mail = new PHPMailer(true);

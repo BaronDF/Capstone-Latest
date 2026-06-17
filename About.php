@@ -26,14 +26,14 @@ if (isset($_SESSION['user_id'])){
 </head>
 <body>
 
-<!-- NAV -->
+
 <nav class="navbarnigga">
     <div class="niggalogo2">
-        <img src="image only/623413962_122274726614219360_4105992920009194675_n.jpg" alt="Library Logo">
+        <a href="Vision&Mission.php"><img  src="image only/623413962_122274726614219360_4105992920009194675_n.jpg" alt="Library Logo"></a>
     </div>
     <div class="menu">
         <a href="Dashboard.php">Home</a>
-        <a href="Courses.php">Courses ▼</a>
+        <a href="Courses.php">Courses</a>
         <a href="resources.php">Modules</a>
         <a href="about.php" class="active">About</a>
     </div>
@@ -43,7 +43,7 @@ if (isset($_SESSION['user_id'])){
     </div>
 </nav>
 
-<!-- HERO -->
+
 <div class="hero">
     <div class="hero-eyebrow">Who We Are</div>
     <h1>Empowering Learners<br>Through <span>Knowledge</span></h1>
@@ -51,7 +51,7 @@ if (isset($_SESSION['user_id'])){
     <div class="hero-divider"></div>
 </div>
 
-<!-- WHO WE ARE -->
+
 <section>
     <div class="container">
         <div class="who-grid">
@@ -74,7 +74,7 @@ if (isset($_SESSION['user_id'])){
     </div>
 </section>
 
-<!-- MISSION -->
+
 <section>
     <div class="container">
         <div class="section-label">Mission & Purpose</div>
@@ -276,7 +276,7 @@ if (isset($_SESSION['user_id'])){
             <div class="contact-card">
                 <ion-icon name="location-outline"></ion-icon>
                 <h4>Location</h4>
-                <p>Marikina City, Philippines</p>
+                <a href="https://www.google.com/maps/place/ICAS+Philippines/@14.6206372,121.1028228,19.96z/data=!4m6!3m5!1s0x3397b9d00b7e6e9b:0x62f33939e87bf876!8m2!3d14.6206385!4d121.1026778!16s%2Fg%2F11gh9pz822?entry=ttu&g_ep=EgoyMDI2MDYwMS4wIKXMDSoASAFQAw%3D%3D">Marikina City, Philippines</a>
             </div>
         </div>
     </div>
@@ -295,6 +295,6 @@ if (isset($_SESSION['user_id'])){
     Logout
 </a>
  
-
+<script src="script.js"></script>
 </body>
 </html>

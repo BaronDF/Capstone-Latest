@@ -108,6 +108,11 @@ background-size: cover;
 background-position: center;
 }
 /* waiting adding for login again  */
+
+.Forgot{
+    position: absolute;
+    margin: 79px 0px 0px 50px;
+}
 .privacy{
     position: absolute;
    margin: 770px 0px 0px 333px;
